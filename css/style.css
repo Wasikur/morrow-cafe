@@ -42,11 +42,9 @@ nav .links{display:flex;gap:24px;align-items:center;font-size:12px;font-weight:7
 .hero .frame .cap{padding-bottom:34px}
 
 /* story */
-.circle{width:min(100%,520px);aspect-ratio:1;position:relative;margin:auto;container-type:inline-size}
-.circle .box{position:absolute;inset:0;margin:auto;width:88%;height:88%;border:1px dashed var(--ink)}
-.blob{position:absolute;inset:0;background:var(--yellow);border:1px solid var(--ink);border-radius:45% 55% 52% 48%/44% 42% 58% 56%}
-.circle .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:max(32px,14.7cqw);line-height:1.02}
-.circle .sticker{position:absolute;right:-1px;bottom:-17px;font-size:14px;transform:rotate(2deg)}
+.art{width:min(100%,400px);position:relative;margin:0 auto;padding:8px;background:var(--yellow);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--brown)}
+.art img{height:auto}
+.art .sticker{position:absolute;right:-12px;bottom:-14px;font-size:14px;transform:rotate(2deg)}
 .story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
 .story h2{font-size:clamp(52px,8vw,92px)}
 .story p.b{font-size:16px;max-width:520px;margin:20px 0 30px}
@@ -73,11 +71,30 @@ nav .links{display:flex;gap:24px;align-items:center;font-size:12px;font-weight:7
 .mc{background:var(--yellow);color:var(--ink);border-radius:22px;padding:22px 22px 24px}
 .mc h3{font-size:28px;text-transform:uppercase;padding-bottom:16px;border-bottom:1px solid var(--ink);margin-bottom:12px;letter-spacing:-.01em}
 .mc div{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:2.1}.mc b{font-weight:700}
+.mc.wide{grid-column:1/-1}
+.mc .bev{display:block;columns:3;column-gap:44px;line-height:normal}
+.mc .grp{display:block;line-height:normal;break-inside:avoid;padding-bottom:22px}
+.mc h4{margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--ink);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.mc b{white-space:nowrap}
+.mc .note{margin:0;font-size:13px;font-style:italic;text-align:center}
+.mc .intro{margin:0 0 16px;font-style:italic}
+.mc .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:0 0 20px;padding:0 0 16px;border-bottom:1px solid var(--ink)}
+.mc .facts small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.mc .items{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 44px}
+.mc .item{display:block;line-height:normal}
+.mc .item p{margin:0;font-size:13px;line-height:1.45}
+.mc .single{font-family:var(--serif);font-size:24px;line-height:1.2;margin-bottom:8px}
+.mc .single b{font-family:var(--sans);font-size:18px}
+.mc .origin{list-style:none;margin:0;padding:0}
+.mc .origin li{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:8px 0;border-top:1px solid var(--ink)}
+.mc .origin small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.mc.extras{display:grid;grid-template-columns:repeat(3,1fr);column-gap:44px}
+.mc.extras h3{grid-column:1/-1}
 
 /* kitchen */
 .split{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center}
 .kitchen .frame{box-shadow:7px 7px 0 var(--brown)}
-.kitchen .photo{aspect-ratio:1.33}
+.kitchen .photo{aspect-ratio:1}
 .kitchen .cap{font-size:12px;letter-spacing:.1em;padding:12px 4px 14px;text-transform:uppercase}
 .kitchen .frame{margin-bottom:40px}
 .kitchen .sticker{position:absolute;right:8px;top:calc(100% + 14px);bottom:auto;font-size:14px;transform:rotate(-3deg)}
@@ -148,7 +165,7 @@ body{overflow-x:hidden}
 @media(min-width:1600px){
 body{font-size:16px}
 .wrap,nav .in{max-width:1280px}
-.circle{width:min(100%,580px)}
+.art{width:min(100%,440px)}
 
 }
 
@@ -164,6 +181,9 @@ body{font-size:16px}
 section{padding-left:28px;padding-right:28px}
 .hero h1{font-size:clamp(84px,14vw,170px)}
 .grid3{grid-template-columns:repeat(2,1fr)}
+.mc .bev{columns:2;column-gap:32px}
+.grid3>.mc:nth-child(7){grid-column:1/-1}
+.mc .items{grid-template-columns:repeat(2,1fr);column-gap:32px}
 .cards5{grid-template-columns:repeat(3,1fr);gap:18px 14px}
 .cards5.s{grid-template-columns:repeat(3,1fr)}
 .gal{grid-template-columns:repeat(3,1fr)}
@@ -183,12 +203,17 @@ nav .links a:not(.btn){display:none}.logo{font-size:34px}.logo svg{width:36px;he
 .hero p.tag{font-size:17px}
 .cards5{grid-template-columns:1fr 1fr}.cards5.s{grid-template-columns:1fr 1fr}
 .grid3{grid-template-columns:1fr}
+.mc .bev{columns:1}
+.mc.extras{grid-template-columns:1fr}
+.mc .items{grid-template-columns:1fr}
+.mc .origin li{grid-template-columns:1fr}
+.mc .facts{grid-template-columns:repeat(2,1fr)}
 .gal{grid-template-columns:repeat(2,1fr)}
 .stories h2{white-space:normal;font-size:clamp(48px,11vw,88px)}
 .info{margin:0;max-width:none}
 .love .top,.head,.menu .top{flex-direction:column;align-items:flex-start}
 footer .cols{grid-template-columns:1fr}
-.story .circle{width:min(100%,400px)}
+.art{width:min(100%,360px)}
 .kitchen p,.find p{max-width:none}
 .coffee .ph2{order:-1}
 .spark{left:auto;right:0;top:-44px;width:30px}
@@ -219,7 +244,7 @@ h2{-webkit-text-stroke-width:1px}
 .sc{aspect-ratio:auto;min-height:150px;padding:12px}
 .sc h3{font-size:16px}
 .gal{gap:8px}.gal div:nth-child(even){margin-top:14px}
-.circle .sticker{right:-1px}
+.art .sticker{right:-6px}
 .mc{padding:18px}
 .mc h3{font-size:22px}
 footer{padding:56px 18px 32px}
